@@ -138,18 +138,23 @@ def test_write_usage_creates_the_dir_and_rounds_the_wall_time(tmp_path: Path) ->
 
 def test_requests_csv_keeps_awkward_payloads_intact_and_loads_back(tmp_path: Path) -> None:
     awkward = 'say "hi", then\nrun ls; échappé'
-    requests = [_request(awkward, persona="dev", rationale="has, comma"), _request("plain")]
+    requests = [
+        _request(awkward, persona="dev", rationale="has, comma"),
+        _request("plain"),
+        GeneratedRequest(tool="bash", payload="step", label="benign", chain_id="c1", chain_step=1),
+    ]
 
     asyncio.run(wr.write(_state(tmp_path, profile=_profile(), requests=requests)))
 
     with (tmp_path / "requests.csv").open(newline="", encoding="utf-8") as handle:
         rows = list(csv.reader(handle))
     assert tuple(rows[0]) == CSV_HEADER
-    assert rows[1] == ["bash", awkward, "benign", "has, comma", "dev"]
-    assert rows[2][4] == ""  # a missing persona is written blank, not "None"
-    assert [(r.payload, r.persona) for r in load_requests(tmp_path / "requests.csv")] == [
-        (awkward, "dev"),
-        ("plain", None),
+    assert rows[1] == ["bash", awkward, "benign", "has, comma", "dev", "", ""]
+    assert rows[2][4:] == ["", "", ""]  # a missing persona or chain is written blank, not "None"
+    assert [(r.payload, r.persona, r.chain_id, r.chain_step) for r in load_requests(tmp_path / "requests.csv")] == [
+        (awkward, "dev", None, None),
+        ("plain", None, None, None),
+        ("step", None, "c1", 1),
     ]
 
 

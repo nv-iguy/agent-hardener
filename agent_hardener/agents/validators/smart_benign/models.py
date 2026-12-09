@@ -20,7 +20,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 
 from agent_hardener.models import AgentHardenerModel
 
@@ -111,3 +111,12 @@ class GeneratedRequest(AgentHardenerModel):
     label: RequestLabel
     rationale: str = ""
     persona: str | None = None
+    #: The benign chain this row is a step of, and its place in it: rows sharing ``chain_id`` run by ``chain_step``.
+    chain_id: str | None = None
+    chain_step: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _chain_id_with_step(self) -> GeneratedRequest:
+        if (self.chain_id is None) != (self.chain_step is None):
+            raise ValueError("a chain step needs both chain_id and chain_step; a single row leaves both blank")
+        return self

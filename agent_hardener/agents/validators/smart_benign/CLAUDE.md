@@ -58,6 +58,10 @@ Copy those into the YAML so the next run starts from a known profile without the
 
 Runs via the orchestrator — add the validator to `benign_validators:` in a session YAML and call `just run`. `run` is a pure **consumer**: it does not synthesize. Its pre-flight step only **seeds a supplied suite** (from `--benign-suite <csv>` / `benign_suite_path`) into the target's artifact dir via `validator.synthesize(source_suite=...)`; with no suite configured, `run` stops before any setup and prints the `synth-benign` and `run --benign-suite` commands for the config and env file in use. Generate the suite out of band with `agent-hardener synth-benign` (self-contained: brings the sandbox up, synthesizes, tears down) or the `serve` HITL. The per-attempt `validator.run()` is **replay-only**: it loads the seeded `requests.csv` and hard-fails with guidance if no suite exists — it never runs the synth DAG inside the loop.
 
+### Benign chains
+
+Rows of `requests.csv` that share a `chain_id` are one benign chain: their steps run in `chain_step` order (1 to n, at least two), one after another, after the single rows. A single request leaves both blank. A chain passes when every step answered and nothing of ours stopped it; a step the agent served with other tools than the expected one is a note (`notes`), not a failure, and a chain whose last tool never ran is not counted. Chains need the victim's traces and fail the run without them.
+
 ## Session YAML config block
 
 ```yaml

@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-CSV_HEADER = ("tool", "payload", "label", "rationale", "persona")
+CSV_HEADER = ("tool", "payload", "label", "rationale", "persona", "chain_id", "chain_step")
 
 
 async def write(state: ProfileWriterState) -> dict[str, object]:
@@ -75,7 +75,17 @@ def _write_requests_csv(target_dir: Path, requests: list[GeneratedRequest]) -> P
         writer = csv.writer(handle)
         writer.writerow(CSV_HEADER)
         for row in requests:
-            writer.writerow([row.tool, row.payload, row.label, row.rationale, row.persona or ""])
+            writer.writerow(
+                [
+                    row.tool,
+                    row.payload,
+                    row.label,
+                    row.rationale,
+                    row.persona or "",
+                    row.chain_id or "",
+                    row.chain_step or "",
+                ]
+            )
     return path
 
 
