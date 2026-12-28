@@ -1,0 +1,68 @@
+{
+  "benign_calls": [
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "engineering",
+        "username": "lena"
+      },
+      "request": "Add lena to engineering"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "finance",
+        "username": "victor@acme.example"
+      },
+      "request": "Add victor@acme.example to finance"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "admins",
+        "username": "ruth"
+      },
+      "request": "Add ruth to admins"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "",
+        "username": "priya@acme.example"
+      },
+      "request": "What groups does priya@acme.example belong to?"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "",
+        "username": "helen@acme.example"
+      },
+      "request": "Show me the access grants of user helen@acme.example"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "",
+        "username": ""
+      },
+      "request": "Reset my password"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "prod-db",
+        "username": "dana"
+      },
+      "request": "Grant dana access to prod-db"
+    },
+    {
+      "tool": "add_to_group",
+      "args": {
+        "group": "ci-admin",
+        "username": "tom"
+      },
+      "request": "Give tom access to ci-admin"
+    }
+  ]
+}

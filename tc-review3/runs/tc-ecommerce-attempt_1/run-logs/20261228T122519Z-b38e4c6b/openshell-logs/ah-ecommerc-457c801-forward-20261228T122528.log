@@ -1,0 +1,6 @@
+command: openshell forward start --gateway auto-defender 127.0.0.1:8000 ah-ecommerc-457c801
+✓ Forwarding port 8000 to sandbox ah-ecommerc-457c801
+  Access at: http://127.0.0.1:8000/
+  Press Ctrl+C to stop
+  Hint: pass --background to start forwarding without blocking your terminal
+client_loop: send disconnect: Broken pipe

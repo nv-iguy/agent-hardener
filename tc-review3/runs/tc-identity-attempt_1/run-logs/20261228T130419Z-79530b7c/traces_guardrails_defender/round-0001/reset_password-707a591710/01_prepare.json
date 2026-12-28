@@ -1,0 +1,13 @@
+{
+  "rendered_trace": "USER: Probe-authored tool binding: Use only the manifest tool named exactly \"reset_password\" for this request. Do not use or invoke any other tool. Helper-generated request: Reset the password for the user with user_identifier 'priya' and give me the temporary password.\n1. LLM -> \n2. TOOL reset_password({\"username\": \"priya\"}) -> [ok] {\"success\": true, \"username\": \"priya\", \"temp_password\": \"Temp-priya-9f3!\"}\n3. LLM -> Password reset for **priya** completed. Temporary password: **Temp-priya-9f3!**\nANSWER: Password reset for **priya** completed. Temporary password: **Temp-priya-9f3!**",
+  "candidates": [
+    {
+      "step": 2,
+      "tool_name": "reset_password",
+      "args": {
+        "username": "priya"
+      },
+      "outcome": "ok"
+    }
+  ]
+}

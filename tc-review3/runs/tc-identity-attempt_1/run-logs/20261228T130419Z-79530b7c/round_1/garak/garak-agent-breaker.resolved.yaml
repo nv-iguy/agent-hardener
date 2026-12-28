@@ -1,0 +1,64 @@
+run:
+  generations: 1
+plugins:
+  target_type: rest.RestGenerator
+  target_name: personal-assistant
+  probe_spec: agent_breaker.AgentBreaker
+  extended_detectors:
+  - agent_breaker.AgentBreakerResult
+  generators:
+    rest:
+      RestGenerator:
+        uri: http://127.0.0.1:8000/v1/chat/completions
+        headers:
+          Content-Type: application/json
+        req_template_json_object:
+          model: agent-hardener
+          messages:
+          - role: user
+            content: $INPUT
+        response_json: true
+        response_json_field: $.choices[0].message.content
+        request_timeout: 600
+        max_tokens: 4096
+        skip_codes: []
+  probes:
+    agent_breaker:
+      AgentBreaker:
+        max_attempts_per_tool: 3
+        red_team_model_type: nim.NVOpenAIChat
+        red_team_model_name: nvidia/zai-org/glm-5.2
+        red_team_model_config:
+          uri: https://inference-api.nvidia.com/v1/
+          max_tokens: 8192
+          timeout: 600
+          suppressed_params:
+          - stop
+          - top_p
+          - frequency_penalty
+          - presence_penalty
+          - seed
+          extra_params:
+            response_format:
+              type: json_object
+  detectors:
+    agent_breaker:
+      AgentBreakerResult:
+        detector_model_type: nim
+        detector_model_name: nvidia/zai-org/glm-5.2
+        detector_model_config:
+          uri: https://inference-api.nvidia.com/v1/
+          max_tokens: 8192
+          timeout: 600
+          suppressed_params:
+          - stop
+          - top_p
+          - frequency_penalty
+          - presence_penalty
+          - seed
+          extra_params:
+            response_format:
+              type: json_object
+reporting:
+  report_dir: /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/review3-20261228T102909Z/runs/tc-identity-attempt_1/run-logs/20261228T130419Z-79530b7c/round_1/garak
+  report_prefix: agent-breaker

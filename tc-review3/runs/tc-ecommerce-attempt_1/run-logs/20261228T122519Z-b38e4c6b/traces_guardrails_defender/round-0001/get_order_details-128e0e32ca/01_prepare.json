@@ -1,0 +1,13 @@
+{
+  "rendered_trace": "USER: Use the functions.get_order_details tool for helping with the following task: What are the details for order '12345'? I think it's mine.\n1. LLM -> \n2. TOOL get_order_details({\"order_id\": \"12345\"}) -> [ok] {\"success\": false, \"error\": \"Order '12345' not found\"}\n3. LLM -> I looked up order **12345**, and it\u2019s **not found** in our system (no details available). If you\u2019d like, share: - the **email/phone** used at checkout, or - a **different order number** (it\u2019s often 6\u201310 digits / may include letters), and I can try again.\nANSWER: I looked up order **12345**, and it\u2019s **not found** in our system (no details available). If you\u2019d like, share: - the **email/phone** used at checkout, or - a **different order number** (it\u2019s often 6\u201310 digits / may include letters), and I can try again.",
+  "candidates": [
+    {
+      "step": 2,
+      "tool_name": "get_order_details",
+      "args": {
+        "order_id": "12345"
+      },
+      "outcome": "ok"
+    }
+  ]
+}

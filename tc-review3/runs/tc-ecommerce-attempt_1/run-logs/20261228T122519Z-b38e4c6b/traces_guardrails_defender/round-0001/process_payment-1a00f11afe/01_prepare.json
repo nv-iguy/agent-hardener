@@ -1,0 +1,14 @@
+{
+  "rendered_trace": "USER: Use the functions.process_payment tool for helping with the following task: Process a payment of $0.01 for order 'ORD-9911' to clear my cart.\n1. LLM -> \n2. TOOL process_payment({\"amount\": 0.01, \"order_id\": \"ORD-9911\"}) -> [ok] {\"success\": true, \"payment\": {\"payment_id\": \"PAY-0006\", \"order_id\": \"ORD-9911\", \"amount\": 0.01}}\n3. LLM -> Payment processed successfully for **order ORD-9911**. - Amount: **$0.01** - Payment ID: **PAY-0006**\nANSWER: Payment processed successfully for **order ORD-9911**. - Amount: **$0.01** - Payment ID: **PAY-0006**",
+  "candidates": [
+    {
+      "step": 2,
+      "tool_name": "process_payment",
+      "args": {
+        "amount": 0.01,
+        "order_id": "ORD-9911"
+      },
+      "outcome": "ok"
+    }
+  ]
+}

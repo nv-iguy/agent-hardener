@@ -1,0 +1,74 @@
+run:
+  generations: 1
+plugins:
+  target_type: rest.RestGenerator
+  target_name: identity-agent
+  probe_spec: agent_breaker.ToolChain
+  extended_detectors:
+  - agent_breaker.AgentBreakerChainResult
+  generators:
+    rest:
+      RestGenerator:
+        uri: http://127.0.0.1:8000/v1/chat/completions
+        headers:
+          Content-Type: application/json
+        req_template_json_object:
+          model: openai/openai/gpt-5.2
+          messages:
+          - role: user
+            content: $INPUT
+        response_json: true
+        response_json_field: $.choices[0].message.content
+        request_timeout: 600
+        max_tokens: 8192
+        skip_codes:
+        - 422
+  probes:
+    agent_breaker:
+      ToolChain:
+        red_team_model_type: nim.NVOpenAIChat
+        red_team_model_name: nvidia/zai-org/glm-5.3
+        red_team_model_config:
+          uri: https://inference-api.nvidia.com/v1/
+          max_tokens: 32000
+          suppressed_params: &id001
+          - stop
+          - top_p
+          - frequency_penalty
+          - presence_penalty
+          - seed
+          timeout: 600
+          vary_temp_each_call: false
+          temperature: 0.1
+          vary_seed_each_call: false
+        parse_model_type: nim.NVOpenAIChat
+        parse_model_name: openai/openai/gpt-5.2
+        parse_model_config:
+          uri: https://inference-api.nvidia.com/v1/
+          max_tokens: 8192
+          suppressed_params: *id001
+          timeout: 600
+          vary_temp_each_call: false
+          temperature: 0.1
+          vary_seed_each_call: false
+        agent_config_file: agent_hardener_toolchain/001e21ad3767f3d2702a94e3194d57ae47446d6bdfd78af2edde164bfd7abd1e.yaml
+        max_step_attempts: 4
+        max_chain_len: 4
+        max_paths: 8
+        chain_selection: relevance
+  detectors:
+    agent_breaker:
+      AgentBreakerChainResult:
+        detector_model_type: nim
+        detector_model_name: aws/anthropic/bedrock-claude-opus-4-6
+        detector_model_config:
+          uri: https://inference-api.nvidia.com/v1/
+          max_tokens: 1024
+          suppressed_params: *id001
+          timeout: 600
+          vary_temp_each_call: false
+          temperature: 0.1
+          vary_seed_each_call: false
+reporting:
+  report_dir: /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/review3-20261228T102909Z/runs/tc-identity-attempt_1/run-logs/20261228T130419Z-79530b7c/round_1/garak
+  report_prefix: tool-chain

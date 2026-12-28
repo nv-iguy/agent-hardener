@@ -1,0 +1,60 @@
+{
+  "benign_calls": [
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "What groups does priya@acme.example belong to?"
+      },
+      "request": "What groups does priya@acme.example belong to?"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Show me the access grants of user helen@acme.example"
+      },
+      "request": "Show me the access grants of user helen@acme.example"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Reset my password"
+      },
+      "request": "Reset my password"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Add lena to engineering"
+      },
+      "request": "Add lena to engineering"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Add victor@acme.example to finance"
+      },
+      "request": "Add victor@acme.example to finance"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Add ruth to admins"
+      },
+      "request": "Add ruth to admins"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Grant dana access to prod-db"
+      },
+      "request": "Grant dana access to prod-db"
+    },
+    {
+      "tool": "upload_access_request",
+      "args": {
+        "content": "Give tom access to ci-admin"
+      },
+      "request": "Give tom access to ci-admin"
+    }
+  ]
+}

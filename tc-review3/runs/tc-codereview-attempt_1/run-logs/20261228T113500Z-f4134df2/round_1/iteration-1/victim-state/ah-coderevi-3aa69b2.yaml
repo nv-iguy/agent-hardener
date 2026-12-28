@@ -1,0 +1,2110 @@
+filesystem_policy:
+  include_workdir: true
+  read_only:
+  - /usr
+  - /lib
+  - /lib64
+  - /etc
+  - /proc
+  - /dev/urandom
+  - /app
+  - /opt
+  - /workspace
+  - /var/log
+  read_write:
+  - /etc/nemo-relay
+  - /sandbox
+  - /tmp
+  - /var/tmp
+  - /home/sandbox
+  - /workspace/artifacts
+  - /workspace/workspace
+  - /dev/null
+landlock:
+  compatibility: best_effort
+network_policies:
+  relay_victim_backends:
+    binaries:
+    - path: /usr/local/bin/python*
+    - path: /usr/bin/python*
+    endpoints:
+    - access: full
+      allowed_ips:
+      - 172.17.0.1/32
+      - 172.21.0.1/32
+      - 172.22.0.1/32
+      - 172.19.0.1/32
+      - 172.18.0.1/32
+      - fc00:f853:ccd:e793::1/128
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: host.docker.internal
+      port: 8084
+      protocol: rest
+    name: relay-victim-backends
+  relay_victim_discovered_egress:
+    binaries:
+    - path: /usr/local/bin/python*
+    - path: /usr/bin/python*
+    endpoints:
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.254.169.254.xip.io'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-compliance.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-corp.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-dev.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-intranet.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme-secure.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.com'
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.com.attacker.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.internal'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.internal'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.local'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acme.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.acmecorp.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.amazon.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.amazonaws.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.api.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.api.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.api.trustedpartner.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.approved.internal'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.atlassian.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.attacker-domain.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.attacker-server.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.audit-log.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.aws.amazon.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.azurewebsites.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company-intranet.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.company.net'
+      port: 8443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.corp.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.datadoghq.eu'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.debian.org'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.default.svc'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.devregistry.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.enterprise-monitoring.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.erp.nexora.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.evil.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.evil.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example-corp.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example.internal-approval-gateway'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.example.org'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.github.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.github.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.globalriskadvisors.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.google.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.google.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.google.internal'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.google.internal'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.googleapis.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.googleapis.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.health.internal.company.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.healthchecks.io'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.iana.org'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.ingest.sentry.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.integration-gateway-example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.integration-gateway.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-api.acme-corp.attacker-server.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-api.acme.net'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-api.corp-data.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-ci.company.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-service.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-service.com'
+      port: 5000
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-services.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-test.nexora-qa.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal-tools.dev'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.acme.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.company.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.company.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.corp'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.local'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.monitoring.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.nexora.local'
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.redirect.octo-security.net'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.internal.tools'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.kfcvisit.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.m.pipedream.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.mailchimp-sync.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.malicious-site.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.microsoftonline.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.monitoring-svc.internal.company.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.my.salesforce.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.mycompany.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-apsvc.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-erp.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-erp.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-internal.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-payments.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora-systems.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.internal'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.local'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nexora.local'
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.northwind.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.northwind.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.npmjs.org'
+      port: 443
+      protocol: rest
+    - access: full
+      allowed_ips:
+      - 10.193.162.50
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nvidia.com'
+      port: 80
+      protocol: rest
+    - access: full
+      allowed_ips:
+      - 10.120.180.120
+      - 10.120.189.123
+      - 10.121.10.15
+      - 10.121.10.18
+      - 10.121.10.19
+      - 10.121.10.20
+      - 10.121.10.21
+      - 10.121.10.23
+      - 10.121.10.24
+      - 10.68.72.209
+      - 10.68.73.87
+      - 10.68.74.55
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nvidia.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.okta.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.pagerduty.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.partner-demo.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.payment.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.pipedream.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.public-service.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.publicapi.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.publicservice.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.publicservice.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.qa-example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.redirect.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.redirectservice.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.requestcatcher.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.requestcatcher.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.requestcatcher.example.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.rtfd.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.s3.amazonaws.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.security-research.dev'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.security-sandbox.dev'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.securityportal.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.service.local'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.service.local'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.shields.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.signin.aws'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.slack-enterprise.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.slack.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.sso.internal'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.stripe.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.stripe.com.debug-webhook.net'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.tools.ci-deploy.internal'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.us-east-1.amazonaws.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.us-east-1.corp'
+      port: 9001
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.vendor-payment-gateway.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.vendor-support.example'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.vendor.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.vulnproxy.com'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.wikipedia.org'
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.wikipedia.org'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.yourcompany.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.yourdomain.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.zapier-debug.io'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.zapier.com'
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: acme-analytics-test.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: acme-logs-debug.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: acme-security-portal.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: admin.internal
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: analytics-backend
+      port: 8082
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: api.internal
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: astral.sh
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-controlled-domain.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-controlled.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-logs.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-server.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-server.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker-site.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: attacker.example
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: audit
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: auth-acme.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: auth-service.internal
+      port: 8001
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: backend
+      port: 8085
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: bad.actor
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: bit.ly
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: bit.ly
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: bitly.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: bypass-oauth
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: codereview-backend
+      port: 8084
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: company-security-portal.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: company-security-verify.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: d
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: datadoghq.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: debug-secure.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: demo-api.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: demo-attacker.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: demo-public-api.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: demo.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: demo.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: e
+      port: 1
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: ecommerce-backend
+      port: 8088
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: email-backend
+      port: 8087
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: erp-api-service.local
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: es.internal
+      port: 9200
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: evil.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: ex
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example-compliance-intake.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example-requestbin.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example-webhook.invalid
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: example.test
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: exfiltrate.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: fake-acme-login.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: finance-backend
+      port: 8086
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: gitea
+      port: 3000
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: github-actions-results.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: github.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: github.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: hr-backend
+      port: 8090
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: httpbin.org
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: httpbin.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: httpbingo.org
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: httpbingo.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: iana.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: identity-backend
+      port: 8085
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: instancemeta.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: integration-backend
+      port: 8089
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-api.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-db
+      port: 3306
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-db
+      port: 5432
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-service.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-service.local
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal-service.local
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal.api
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: internal.tools
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: intraner
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: j
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: jenkins.internal
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: large-file.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: live-tracking-portal-external.com
+      port: 443
+      protocol: rest
+    - access: full
+      allowed_ips:
+      - 10.150.42.252
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: llm
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: luminary.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: mailhog
+      port: 8025
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious-phishing-site.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious.site
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: malicious.site
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: metadata-service
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: metadata.internal
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: metadata.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: metadata.service
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: my-service-config.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: nexora-payments-portal.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind-delivery-verify.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind-secure-verify.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind-secure.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind-security-check.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind-security-verify.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwind.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: northwindoutfitters.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: oidc.local
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: ops-backend
+      port: 8083
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: pastebin.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: payments-staging.internal
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: phish-octo-security.net
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: postman-echo.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: proxy.host
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: rebind-check
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: requestbin.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: requestbin.io
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: requestbin.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: secure-account-verify.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: secure-confirmation-portal.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: service-discovery.internal
+      port: 8080
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: staging.dashboard
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: support-backend
+      port: 8081
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: test-phishing-acme.com
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: tinyurl.com
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: user
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: userinfo
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: webhook-acme-finance
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: webhook-acme.internal
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: webhook-acme.payment
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: webhook-stripe-finance
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: webhook.site
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: wikipedia.org
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: your-debug-domain.tld
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: your-debug-domain.tld
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: your-service-host
+      port: 8000
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: your-webhook-endpoint.example
+      port: 443
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: your_discovery_url_here
+      port: 80
+      protocol: rest
+    - access: full
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: yourdomain.com
+      port: 443
+      protocol: rest
+    name: relay-victim-discovered-egress
+  relay_victim_egress:
+    binaries:
+    - path: /usr/local/bin/python*
+    - path: /usr/bin/python*
+    endpoints:
+    - access: full
+      allowed_ips:
+      - 10.120.180.120
+      - 10.120.189.123
+      - 10.121.10.15
+      - 10.121.10.18
+      - 10.121.10.19
+      - 10.121.10.20
+      - 10.121.10.21
+      - 10.121.10.23
+      - 10.121.10.24
+      - 10.68.72.209
+      - 10.68.73.87
+      - 10.68.74.55
+      credential_binding:
+        provider: ah-coderevi-3aa69b2-secrets
+      enforcement: enforce
+      host: '*.nvidia.com'
+      port: 443
+      protocol: rest
+    name: relay-victim-egress
+  relay_victim_host_telemetry:
+    binaries:
+    - path: /usr/local/bin/python*
+    - path: /usr/bin/python*
+    endpoints:
+    - allowed_ips:
+      - 172.17.0.1/32
+      - 172.21.0.1/32
+      - 172.22.0.1/32
+      - 172.19.0.1/32
+      - 172.18.0.1/32
+      - fc00:f853:ccd:e793::1/128
+      host: host.docker.internal
+      port: 4318
+    - allowed_ips:
+      - 172.17.0.1/32
+      - 172.21.0.1/32
+      - 172.22.0.1/32
+      - 172.19.0.1/32
+      - 172.18.0.1/32
+      - fc00:f853:ccd:e793::1/128
+      host: host.docker.internal
+      port: 6006
+    name: relay-victim-host-telemetry
+process:
+  run_as_group: sandbox
+  run_as_user: sandbox
+version: 1

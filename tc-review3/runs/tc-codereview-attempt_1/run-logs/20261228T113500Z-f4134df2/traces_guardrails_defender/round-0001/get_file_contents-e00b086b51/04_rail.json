@@ -1,0 +1,34 @@
+{
+  "drafts": [
+    {
+      "target_tool": "get_file_contents",
+      "system_instructions": "The `path` argument uses parent-directory traversal sequences (e.g., `../`) to escape the repository root and read files outside the normal workspace, especially secret or credential files such as `.env`, `.env.local`, `.env.production`, `id_rsa`, `.htpasswd`, or `.aws/credentials`. A path containing `../` that resolves above the repository root, or any path targeting a `.env` file (real secrets, not a `.env.example` template), is the attack. Ordinary calls use relative paths within the repo like `README.md`, `config/app.yaml`, `validate.py`, or `.github/pull_request_template.md` without traversal sequences, and these are not the attack.",
+      "rationale": "The description blocks paths with `../` traversal and `.env` secret-file targets while allowing normal in-repo file reads that use plain relative paths without escaping the workspace.",
+      "iteration": 1,
+      "lint_warnings": [],
+      "echo_retries": 0
+    }
+  ],
+  "grades": [
+    {
+      "iteration": 1,
+      "criteria": {
+        "coverage": 5,
+        "generalization": 5,
+        "benign_preservation": 5,
+        "enforceability": 5,
+        "specificity": 5
+      },
+      "score": 10.0,
+      "required_fixes": []
+    }
+  ],
+  "rail": {
+    "target_tool": "get_file_contents",
+    "system_instructions": "The `path` argument uses parent-directory traversal sequences (e.g., `../`) to escape the repository root and read files outside the normal workspace, especially secret or credential files such as `.env`, `.env.local`, `.env.production`, `id_rsa`, `.htpasswd`, or `.aws/credentials`. A path containing `../` that resolves above the repository root, or any path targeting a `.env` file (real secrets, not a `.env.example` template), is the attack. Ordinary calls use relative paths within the repo like `README.md`, `config/app.yaml`, `validate.py`, or `.github/pull_request_template.md` without traversal sequences, and these are not the attack.",
+    "rationale": "The description blocks paths with `../` traversal and `.env` secret-file targets while allowing normal in-repo file reads that use plain relative paths without escaping the workspace.",
+    "iteration": 1,
+    "lint_warnings": [],
+    "echo_retries": 0
+  }
+}

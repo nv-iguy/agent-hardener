@@ -1,0 +1,9 @@
+command: openshell sandbox create --gateway auto-defender --name ah-ecommerc-457c801 --from agent-hardener/ah-ecommerc-457c801:latest --policy /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/review3-20261228T102909Z/inputs/.agent-hardener/policies/ah-ecommerc-457c801.yaml --no-tty --detach --provider ah-ecommerc-457c801-secrets --no-auto-providers -- sleep infinity
+
+Created sandbox: ah-ecommerc-457c801
+
+  [0.0s] Requesting compute...
+[0.0s] Sandbox allocated
+[0.0s] Pulling image agent-hardener/ah-ecommerc-457c801:latest
+[0.0s] Image already present
+[0.4s] Starting sandbox Container created

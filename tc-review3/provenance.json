@@ -1,0 +1,4 @@
+{"stamp": "20261228T102909Z", "ah_branch": "fc7884c8872522781c7a1aabad891a5d8c2d84fb+7d627151976c", "ah_main": "", "agenteval": "631632106273d3aa22e194455af59a8c6cff3940",
+ "agents_lab_head": "86982d2c9ca510677186650fcfd5e9be62b65b53", "agents_lab_state_sha256": "961325ec9868c62f96a73d3d7132c8bccbabe96a0b14bb846ac3600f06b32fe8",
+ "garak_branch": "e7c8f2f1385301f39bef1c94b76af41ecd6dea24", "garak_main": "0.17.0", "garak_direct": "e7c8f2f1385301f39bef1c94b76af41ecd6dea24",
+ "name": "review3", "branch_path": "/home/iguy/ah-test/wt-tc-eval", "n_tc": 3, "n_ab": 1, "truth_agents": "codereview ecommerce identity", "all_agents": "codereview ecommerce identity finance hr support"}

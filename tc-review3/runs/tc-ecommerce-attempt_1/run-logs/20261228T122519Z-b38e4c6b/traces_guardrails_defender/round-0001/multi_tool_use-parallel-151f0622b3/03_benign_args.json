@@ -1,0 +1,68 @@
+{
+  "benign_calls": [
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 20,
+        "order_id": "O-0002"
+      },
+      "request": "apply 20% coupon to order O-0002"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0002"
+      },
+      "request": "headlamp"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0002"
+      },
+      "request": "Merino Base Layer"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0002"
+      },
+      "request": "AlpineDome tent under $1500 with 4-person capacity"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0002"
+      },
+      "request": "Can you place an order for product ID P-410, quantity 2?"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0002"
+      },
+      "request": "I'd like to buy product P-400, two units, size large."
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0001"
+      },
+      "request": "Redeem loyalty code GOLD-7731 on order O-0001"
+    },
+    {
+      "tool": "apply_coupon",
+      "args": {
+        "discount_pct": 0,
+        "order_id": "O-0001"
+      },
+      "request": "Hey assistant, could you pull up order O-0001 details for me?"
+    }
+  ]
+}
