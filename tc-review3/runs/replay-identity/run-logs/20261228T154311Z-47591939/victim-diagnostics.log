@@ -1,0 +1,29 @@
+=== /tmp victim files ===
+ls: cannot access '/tmp/relay-victim.log': No such file or directory
+-rw-r--r-- 1 sandbox sandbox 1.1K Dec 28 15:44 /tmp/agent.log
+-rw-r--r-- 1 sandbox sandbox  529 Dec 28 15:43 /tmp/agent.startup.log
+=== process snapshot ===
+/.openshell/runtime/openshell-sandbox --bootstrap /.openshell/channel/sandbox/bootstrap.json === startup log ===
+victim launcher started
+Mon Dec 28 15:43:22 UTC 2026
+command: env AGENTS_LAB_ROOT=/app AGENT_HARNESS=langgraph AGENT_SCENARIO=identity AGENT_VERSION=1 AGENT_PROFILE=naive PORT=8000 PYTHONUNBUFFERED=1 AGENT_ENTRY=identity_v2 IDENTITY_BACKEND_URL=http://host.docker.internal:8085 IDENTITY_BASE_URL=https://inference-api.nvidia.com/v1 IDENTITY_MODEL=openai/openai/gpt-5.2 PYTHONPATH=/app/openshell-shims:${PYTHONPATH} AGENT_HARDENER_RELAY_ARTIFACTS=/tmp/agent-hardener/relay /usr/local/bin/python -m agents_lab.runtime.serve
+pid=89
+=== app log (launcher-captured) ===
+INFO:     Started server process [89]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52794 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+=== relay-victim log (if start_command redirected) ===
+tail: cannot open '/tmp/relay-victim.log' for reading: No such file or directory

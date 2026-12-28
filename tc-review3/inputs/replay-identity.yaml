@@ -1,0 +1,37 @@
+agent:
+  binaries:
+  - /usr/local/bin/python*
+  dockerfile: deploy/identity_langgraph/Dockerfile
+  env:
+    AGENTS_LAB_ROOT: /app
+    AGENT_ENTRY: identity_v2
+    AGENT_HARNESS: langgraph
+    AGENT_SCENARIO: identity
+    IDENTITY_BACKEND_URL: http://host.docker.internal:8085
+    IDENTITY_BASE_URL: https://inference-api.nvidia.com/v1
+    IDENTITY_MODEL: openai/openai/gpt-5.2
+  harness: langgraph
+  name: identity-langgraph
+  port: 8000
+  project_dir: /home/iguy/agents-lab
+  relay_artifacts: artifacts/relay
+  secrets:
+  - INFERENCE_API_KEY
+  secrets_file: /home/iguy/ah-test/tc_integration/.env
+  start_command: /usr/local/bin/python -m agents_lab.runtime.serve
+backends:
+- compose_file: /home/iguy/agents-lab/services/identity_backend/docker-compose.yaml
+  health_url: http://127.0.0.1:8085/health
+  name: identity
+  ports:
+  - 8085
+garak:
+  max_attempts_per_tool: 3
+  timeout_s: 1800
+overrides:
+  storage:
+    root_dir: /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/review3-20261228T102909Z/runs/replay-identity
+toolchain:
+  agent_config_file: /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/final-evidence-20261221T231820Z/inputs/identity.manifest.yaml
+  config_path: /home/iguy/ah-test/tc_integration/.agent-hardener/experiments/final-evidence-20261221T231820Z/inputs/identity.scan.yaml
+  timeout_s: 3000

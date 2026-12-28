@@ -1,0 +1,4 @@
+2026-12-28 15:43:39,354 INFO agent_hardener.session: loaded preloaded attacks count=3
+2026-12-28 15:43:39,475 INFO agent_hardener.session: openshell command completed op=sandbox exec --gateway ok=True exit_code=0 duration_seconds=0.114
+2026-12-28 15:44:08,414 INFO agent_hardener.session: openshell command completed op=sandbox exec --gateway ok=True exit_code=0 duration_seconds=0.115
+2026-12-28 15:44:08,539 INFO agent_hardener.session: openshell command completed op=sandbox exec --gateway ok=True exit_code=0 duration_seconds=0.115
